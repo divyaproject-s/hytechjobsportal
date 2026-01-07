@@ -94,7 +94,6 @@ if ($role === 'employee') {
         $year,
         $mobile,
         $college,
-        $college,
         $resumeName,
         $profileImgName
     );

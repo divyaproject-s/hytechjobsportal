@@ -84,7 +84,7 @@ include '../db.php';
                         <th>Official Email</th>
                         <th>Phone</th>
                         <th>HR Contact</th>
-                        <th>Website</th>
+                        
                     </tr>
                 </thead>
                 <tbody>
@@ -109,8 +109,8 @@ include '../db.php';
                                 <small class="text-muted"><?= htmlspecialchars($row['hr_phone'] ?? '') ?></small>
                             </td>
                             <td>
-                                <?php if (!empty($row['company_website'])): ?>
-                                    <a href="<?= htmlspecialchars($row['company_website']) ?>" target="_blank">Visit</a>
+                                <!-- <?php if (!empty($row['company_website'])): ?>
+                                    <a href="<?= htmlspecialchars($row['company_website']) ?>" target="_blank">Visit</a> -->
                                 <?php else:
                                     echo "-"; endif; ?>
                             </td>

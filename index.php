@@ -16,7 +16,8 @@ if (isset($_SESSION['role'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Portal - Find Your Dream Job</title>
+    <title>Hi-Tech Link Job Portal - Find Your Dream Job</title>
+    <link rel="shortcut icon" href="assets/images/hitechjobslogo.png" type="image/x-icon">
     <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Google Fonts -->
@@ -31,6 +32,18 @@ if (isset($_SESSION['role'])) {
         .navbar-brand {
             font-weight: 700;
             color: #007bff !important;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: #007bff !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand img {
+            height: 60px;
+            width: auto;
         }
 
         /* Hero Section */
@@ -55,6 +68,14 @@ if (isset($_SESSION['role'])) {
             margin-bottom: 30px;
             opacity: 0.9;
         }
+        .hero-section {
+         background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d");
+        background-size: cover;
+        background-position: center;
+        height: 80vh;
+}
 
         /* Buttons */
         .btn-lg-custom {
@@ -80,6 +101,15 @@ if (isset($_SESSION['role'])) {
         .feature-card:hover {
             transform: translateY(-10px);
         }
+        .glass-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
 
         /* Footer */
         footer {
@@ -96,10 +126,14 @@ if (isset($_SESSION['role'])) {
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="#">🚀 Job Portal</a>
+            <a class="navbar-brand" href="#">
+                  <img src="assets/images/hitechjobslogo.png" alt="logo">
+            Hy Tech Link Job Portal
+            </a>
             <div class="d-flex">
                 <a href="login.php" class="btn btn-outline-primary me-2 rounded-pill px-4">Login</a>
                 <a href="register/register.php" class="btn btn-primary rounded-pill px-4 shadow-sm">Register</a>
+                
             </div>
         </div>
     </nav>
@@ -149,13 +183,160 @@ if (isset($_SESSION['role'])) {
         </div>
     </section>
 
+<!-- Google Map Link -->
+
+<!-- Popup Gallery -->
+<div id="mapGallery" class="gallery-popup">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closeGallery()"></span>
+
+    
+    <!-- Images -->
+    <div class="gallery-section">
+      <h2 style="text-align:center;">Gallery</h2>
+      <div class="gallery-row">
+       
+        <img src="uploads/images/image1.jpeg" alt="Location photo 2">
+      </div>
+    </div>
+
+    <!-- Videos -->
+    <div class="gallery-section">
+     <h4 style="text-align:center;">Videos</h4>
+
+      <div class="gallery-row">
+        <video controls>
+          <source src="uploads/videos/video1.mp4" type="video/mp4">
+          Your browser doesn't support video playback.
+        </video>
+        <video controls>
+          <source src="uploads/videos/video2.mp4" type="video/mp4">
+          Your browser doesn't support video playback.
+        </video>
+      </div>
+    </div>
+
+    <!-- Open Google Map -->
+    <a href="https://maps.app.goo.gl/R2c7ySnW8MAmEKrv7" target="_blank" class="map-btn">
+      Open in Google Maps
+    </a>
+  </div>
+</div>
+
+
+
+
+
+
+    <!-- Contact Section -->
+    <section class="py-5 bg-light" id="contact">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-4">Contact Us</h2>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card glass-card border-0">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex align-items-center mb-4">
+                            <img src="assets/images/hitechjobslogo.png" alt="Hi Tech Link Logo" style="height:60px;" class="me-3">
+                            <div>
+                                <h5 class="mb-0 fw-bold text-primary">HI-TECHLINK INTERNATIONAL PTE. LTD.</h5>
+                                <small class="text-muted">Employment & Recruitment Services</small>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <h6 class="fw-bold">Managing Director</h6>
+                        <p class="mb-1"><strong>SAMSON</strong></p>
+                        <p class="text-muted mb-3">A.M.I.E (MECH) – London, B.Sc (CSc)</p>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <p class="mb-1"><strong>📞 Phone</strong></p>
+                                <p class="mb-0">+65 9348 9177</p>
+                                <p class="mb-0">+65 9613 3382</p>
+                            </div>
+
+                           <div class="col-md-6 mb-3">
+    <div class="p-3 rounded-4 shadow-sm bg-success bg-opacity-10">
+        <p class="mb-2 fw-bold text-success">
+            <i class="bi bi-whatsapp"></i> WhatsApp
+        </p>
+
+        <a href="https://wa.me/6591770732" target="_blank"
+           class="d-flex align-items-center mb-2 text-decoration-none text-dark whatsapp-link">
+            <span class="me-2 fs-5">📱</span>
+            +65 9177 0732
+        </a>
+
+        <a href="https://wa.me/6596246946" target="_blank"
+           class="d-flex align-items-center text-decoration-none text-dark whatsapp-link">
+            <span class="me-2 fs-5">📱</span>
+            +65 9624 6946
+        </a>
+    </div>
+</div>
+
+                        </div>
+
+                        <p class="mb-1"><strong>📧 Email</strong></p>
+                        <p class="mb-0">e.hitechlink@gmail.com</p>
+                        <p class="mb-3">samson.hitechlink@gmail.com</p>
+
+                        <p class="mb-1"><strong>📍 Address</strong></p>
+                        <p class="mb-3">
+                            92A Syed Alwi Road #02-03,<br>
+                            Singapore 207668
+                        </p>
+
+                        <p class="text-muted small mb-0">
+                            MOM Licence: <strong>06C4239</strong>
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p class="mb-0">&copy; 2024 Job Portal. All Rights Reserved.</p>
+            <p class="mb-0">&copy; 2025 Hi-Tech Job Portal. All Rights Reserved.</p>
         </div>
     </footer>
+<script>
+function openGallery() {
+  document.getElementById('mapGallery').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeGallery() {
+  document.getElementById('mapGallery').style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+
+// Close gallery when clicking outside the popup content
+document.getElementById('mapGallery').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeGallery();
+  }
+});
+
+// Close gallery with Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeGallery();
+  }
+});
+</script>
 
 </body>
+
 
 </html>

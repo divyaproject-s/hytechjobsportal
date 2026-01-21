@@ -123,7 +123,7 @@ $app_count = $conn->query("SELECT COUNT(*) as c FROM job_applications")->fetch_a
   <div class="content">
 
     <div class="welcome-banner">
-      <h2>👋 Welcome back, Admin!</h2>
+      <h2>Hy-Tech Link Job Portal👋 Welcome back, Admin!</h2>
       <p class="mb-0 opacity-75">Here's what's happening on your portal today.</p>
     </div>
 

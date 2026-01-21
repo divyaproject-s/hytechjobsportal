@@ -82,7 +82,7 @@ $result = $stmt->get_result();
               <th class="p-3">Job Role</th>
               <th class="p-3">Candidate</th>
               <th class="p-3">Applied On</th>
-              <th class="p-3">Resume</th>
+              <!-- <th class="p-3">Resume</th> -->
               <th class="p-3">Status</th>
             </tr>
           </thead>
@@ -101,14 +101,7 @@ $result = $stmt->get_result();
                   <small class="text-muted"><?= htmlspecialchars($row['employee_email']) ?></small>
                 </td>
                 <td class="p-3 text-muted"><?= date('d M Y', strtotime($row['applied_at'])) ?></td>
-                <td class="p-3">
-                  <?php if (!empty($row['resume_path'])): ?>
-                    <a href="../uploads/resumes/<?= $row['resume_path'] ?>" target="_blank"
-                      class="btn btn-sm btn-outline-primary rounded-pill">📄 View Resume</a>
-                  <?php else: ?>
-                    <span class="text-muted small">No Resume</span>
-                  <?php endif; ?>
-                </td>
+              
                 <td class="p-3">
                   <span class="badge <?= $statusClass ?> rounded-pill px-3"><?= ucfirst($row['status']) ?></span>
                 </td>

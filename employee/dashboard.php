@@ -56,7 +56,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'employee') {
   <!-- Header -->
   <div class="dashboard-header text-center">
     <div class="container">
-      <h2 class="fw-bold">👋 Welcome, Job Seeker!</h2>
+      <h2 class="fw-bold">Hy-Tech Link Job Portal👋 Welcome, Job Seeker!</h2>
       <p class="opacity-75">Your career journey starts here. Manage your profile and find your dream job.</p>
     </div>
   </div>

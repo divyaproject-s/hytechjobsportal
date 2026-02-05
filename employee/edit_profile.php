@@ -18,6 +18,7 @@ $user = $res->fetch_assoc();
 <html lang="en">
 
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Profile | Job Portal</title>
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -157,21 +158,30 @@ $user = $res->fetch_assoc();
             background: #f0f8ff;
         }
 
-       /* Mobile Responsive */
+        /* Mobile Responsive */
         @media (max-width: 768px) {
-            .popup-content {
-                width: 95%;
-                margin: 20px auto;
+            .page-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                margin-top: 20px;
+            }
+            
+            .edit-card {
                 padding: 20px;
             }
-  
-            .gallery-row {
-                grid-template-columns: 1fr;
+
+            .form-section-title {
+                font-size: 1rem;
             }
-  
-            .gallery-row img,
-            .gallery-row video {
-                height: 200px;
+            
+            .btn-save {
+                width: 100%;
+                font-size: 1rem;
+            }
+
+            .dynamic-row .row > div {
+                margin-bottom: 5px;
             }
         }
         /* Dynamic Row Styles */
@@ -301,18 +311,18 @@ $user = $res->fetch_assoc();
                         ?>
                         <div class="dynamic-row">
                             <div class="row g-2">
-                                <div class="col-md-5">
+                                <div class="col-12 col-md-5">
                                     <input type="text" name="college[]" class="form-control" placeholder="School / College Name" value="<?= htmlspecialchars($q['college']) ?>">
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-12 col-md-3">
                                     <input type="text" name="course[]" class="form-control" placeholder="Course / Degree" value="<?= htmlspecialchars($course_val) ?>">
                                 </div>
-                                <div class="col-md-2">
+                                <div class="col-6 col-md-2">
                                     <select name="qual_start_year[]" class="form-select year-select-start" data-selected="<?= $q['start_year'] ?>">
                                         <option value="">Start</option>
                                     </select>
                                 </div>
-                                <div class="col-md-2 d-flex gap-2">
+                                <div class="col-6 col-md-2 d-flex gap-2">
                                     <select name="qual_end_year[]" class="form-select year-select-end" data-selected="<?= $q['end_year'] ?>">
                                         <option value="">End</option>
                                     </select>
@@ -343,21 +353,21 @@ $user = $res->fetch_assoc();
                         foreach ($exps as $e): ?>
                         <div class="dynamic-row">
                             <div class="row g-2">
-                                <div class="col-md-2">
+                                <div class="col-4 col-md-2">
                                     <input type="number" name="exp_years[]" class="form-control exp-field" placeholder="Years" value="<?= $e['years'] ?>">
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-8 col-md-3">
                                     <input type="text" name="designation[]" class="form-control exp-field" placeholder="Designation" value="<?= htmlspecialchars($e['designation'] ?? '') ?>">
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-12 col-md-3">
                                     <input type="text" name="company_name[]" class="form-control exp-field" placeholder="Company Name" value="<?= htmlspecialchars($e['company']) ?>">
                                 </div>
-                                <div class="col-md-2">
+                                <div class="col-6 col-md-2">
                                     <select name="exp_start_year[]" class="form-select year-select-start exp-field" data-selected="<?= $e['start_year'] ?>">
                                         <option value="">Start</option>
                                     </select>
                                 </div>
-                                <div class="col-md-2 d-flex gap-2">
+                                <div class="col-6 col-md-2 d-flex gap-2">
                                     <select name="exp_end_year[]" class="form-select year-select-end exp-field" data-selected="<?= $e['end_year'] ?>">
                                         <option value="">End</option>
                                     </select>
@@ -473,16 +483,16 @@ $user = $res->fetch_assoc();
         div.className = 'dynamic-row';
         div.innerHTML = `
             <div class="row g-2">
-                <div class="col-md-5">
+                <div class="col-12 col-md-5">
                     <input type="text" name="college[]" class="form-control" placeholder="School / College Name">
                 </div>
-                <div class="col-md-3">
+                <div class="col-12 col-md-3">
                     <input type="text" name="course[]" class="form-control" placeholder="Course / Degree">
                 </div>
-                <div class="col-md-2">
+                <div class="col-6 col-md-2">
                     <select name="qual_start_year[]" class="form-select border-primary">${getYearOptions('Start')}</select>
                 </div>
-                <div class="col-md-2 d-flex gap-2">
+                <div class="col-6 col-md-2 d-flex gap-2">
                     <select name="qual_end_year[]" class="form-select border-primary">${getYearOptions('End')}</select>
                     <button type="button" class="btn-remove" onclick="this.closest('.dynamic-row').remove()">×</button>
                 </div>
@@ -496,19 +506,19 @@ $user = $res->fetch_assoc();
         div.className = 'dynamic-row';
         div.innerHTML = `
             <div class="row g-2">
-                <div class="col-md-2">
+                <div class="col-4 col-md-2">
                     <input type="number" name="exp_years[]" class="form-control exp-field" placeholder="Years">
                 </div>
-                <div class="col-md-3">
+                <div class="col-8 col-md-3">
                     <input type="text" name="designation[]" class="form-control exp-field" placeholder="Designation">
                 </div>
-                <div class="col-md-3">
+                <div class="col-12 col-md-3">
                     <input type="text" name="company_name[]" class="form-control exp-field" placeholder="Company Name">
                 </div>
-                <div class="col-md-2">
+                <div class="col-6 col-md-2">
                     <select name="exp_start_year[]" class="form-select exp-field">${getYearOptions('Start')}</select>
                 </div>
-                <div class="col-md-2 d-flex gap-2">
+                <div class="col-6 col-md-2 d-flex gap-2">
                     <select name="exp_end_year[]" class="form-select exp-field">${getYearOptions('End', '', true)}</select>
                     <button type="button" class="btn-remove" onclick="this.closest('.dynamic-row').remove()">×</button>
                 </div>

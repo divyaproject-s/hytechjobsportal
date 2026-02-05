@@ -28,7 +28,6 @@ CREATE TABLE employee_details (
     year_of_passing INT,         -- Primary passing year (from first qualification)
     mobile VARCHAR(15) UNIQUE,
     college TEXT,                -- Primary school/college (from first qualification)
-    resume_path VARCHAR(255),
     profile_img VARCHAR(255),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );

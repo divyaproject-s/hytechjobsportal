@@ -22,32 +22,44 @@ $apps = $conn->query("SELECT ja.*, j.job_title, u.name AS employer_name
   <title>My Applications</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #f8f9fa;
-    }
+  <style>/* ===== Mobile responsiveness ===== */
+/* ===== Mobile responsiveness ===== */
+@media (max-width: 576px) {
 
-    .app-card {
-      border: none;
-      border-radius: 15px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      overflow: hidden;
-      background: white;
-    }
+  body {
+    padding: 0 8px;
+  }
 
-    .table thead {
-      background: #007bff;
-      color: white;
-    }
+  /* App card full width & smaller radius */
+  .app-card {
+    border-radius: 12px;
+    margin-bottom: 15px;
+  }
 
-    .status-badge {
-      font-weight: 500;
-      font-size: 0.85rem;
-      padding: 5px 12px;
-      border-radius: 20px;
-    }
+  /* Table responsiveness */
+  .table-responsive {
+    overflow-x: auto; /* allow horizontal scroll */
+  }
+
+  .table thead {
+    font-size: 0.85rem;
+  }
+
+  .table td, .table th {
+    font-size: 0.8rem;
+    padding: 6px 8px;
+    white-space: nowrap; /* prevent text wrapping */
+  }
+
+  /* Status badge smaller */
+  .status-badge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+  }
+}
   </style>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 </head>
 
 <body>

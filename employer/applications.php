@@ -16,8 +16,7 @@ SELECT
   users.name AS employee_name,
   users.email AS employee_email,
   job_applications.applied_at,
-  job_applications.status,
-  employee_details.resume_path
+  job_applications.status
 FROM job_applications
 JOIN jobs ON job_applications.job_id = jobs.id
 JOIN users ON job_applications.employee_id = users.id
@@ -39,30 +38,43 @@ $result = $stmt->get_result();
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #f4f6f8;
-    }
+    /* ===== Mobile responsiveness ===== */
+@media (max-width: 576px) {
 
-    .table-card {
-      border: none;
-      border-radius: 15px;
-      background: white;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-      overflow: hidden;
-      padding: 20px;
-    }
+  body {
+    padding: 0 8px;
+  }
 
-    .table thead {
-      background: #1e3c72;
-      color: white;
-    }
+  /* Table card adjustments */
+  .table-card {
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+  }
 
-    .applicant-name {
-      font-weight: 600;
-      color: #333;
-    }
+  /* Table responsiveness */
+  .table-responsive {
+    overflow-x: auto; /* allow horizontal scroll on small screens */
+  }
+
+  .table thead {
+    font-size: 0.85rem;
+  }
+
+  .table td, .table th {
+    font-size: 0.8rem;
+    padding: 6px 8px;
+    white-space: nowrap; /* prevent text wrapping */
+  }
+
+  /* Applicant name smaller font */
+  .applicant-name {
+    font-size: 0.9rem;
+  }
+}
+
   </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 </head>
 
 <body>
@@ -82,7 +94,6 @@ $result = $stmt->get_result();
               <th class="p-3">Job Role</th>
               <th class="p-3">Candidate</th>
               <th class="p-3">Applied On</th>
-              <!-- <th class="p-3">Resume</th> -->
               <th class="p-3">Status</th>
             </tr>
           </thead>
@@ -101,7 +112,7 @@ $result = $stmt->get_result();
                   <small class="text-muted"><?= htmlspecialchars($row['employee_email']) ?></small>
                 </td>
                 <td class="p-3 text-muted"><?= date('d M Y', strtotime($row['applied_at'])) ?></td>
-              
+
                 <td class="p-3">
                   <span class="badge <?= $statusClass ?> rounded-pill px-3"><?= ucfirst($row['status']) ?></span>
                 </td>

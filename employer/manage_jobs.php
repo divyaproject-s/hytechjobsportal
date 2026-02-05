@@ -18,34 +18,49 @@ $result = $conn->query("SELECT * FROM jobs WHERE employer_id=$employer_id ORDER 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f4f6f8;
-        }
+        /* ===== Mobile Responsiveness ===== */
+@media (max-width: 576px) {
 
-        .table-card {
-            border: none;
-            border-radius: 15px;
-            background: white;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-            padding: 20px;
-        }
+    body {
+        padding: 0 8px;
+    }
 
-        .table thead {
-            background: #1e3c72;
-            color: white;
-        }
+    /* Table card adjustments */
+    .table-card {
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
 
-        .table-hover tbody tr:hover {
-            background-color: #f8f9fa;
-        }
+    /* Table horizontal scroll */
+    .table-responsive {
+        overflow-x: auto;
+    }
 
-        .job-title {
-            font-weight: 600;
-            color: #333;
-        }
+    .table thead {
+        font-size: 0.85rem;
+    }
+
+    .table td,
+    .table th {
+        font-size: 0.8rem;
+        padding: 6px 8px;
+        white-space: nowrap; /* prevent text wrapping */
+    }
+
+    /* Hover effect smoother on mobile */
+    .table-hover tbody tr:hover {
+        background-color: #f1f3f5; /* softer hover for touch devices */
+    }
+
+    /* Job title smaller font */
+    .job-title {
+        font-size: 0.9rem;
+    }
+}
+
     </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 </head>
 
 <body>

@@ -43,7 +43,9 @@
         <div class="container">
             <a class="navbar-brand" href="#">
                   <img src="/Hy-tech-jobs-portal/assets/images/logo.png" alt="logo">
-            Hy Tech Link Job Portal
+            <span style="background: linear-gradient(45deg, #ff00cc, #3333ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; font-size: 1.4rem;">
+                Hi-TechLink Job Portal
+            </span>
             </a>
             <div class="d-flex">
                 <a href="login.php" class="btn btn-outline-primary me-2 rounded-pill px-4">Login</a>

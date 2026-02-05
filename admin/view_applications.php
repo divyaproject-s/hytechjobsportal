@@ -26,7 +26,7 @@ $job = $jobQ->fetch_assoc();
 /* Fetch Applications */
 $sql = "SELECT ja.id as app_id, ja.status, ja.applied_at,
                u.name, u.email,
-               ed.skills, ed.resume_path, ed.city, ed.state
+               ed.skills, ed.city, ed.state
         FROM job_applications ja
         JOIN users u ON ja.employee_id = u.id
         LEFT JOIN employee_details ed ON u.id = ed.user_id
@@ -150,7 +150,6 @@ $apps = $conn->query($sql);
                         <th>Skills</th>
                         <th>Location</th>
                         <th>Applied On</th>
-                        <th class="no-print">Resume</th>
                         <th>Status</th>
                         <th class="no-print">Action</th>
                     </tr>
@@ -172,13 +171,6 @@ $apps = $conn->query($sql);
                             <td><?= htmlspecialchars($row['city'] ?? '-') ?></td>
                             <td><?= date('d M Y', strtotime($row['applied_at'])) ?></td>
 
-                            <td class="no-print">
-                                <?php if ($row['resume_path']): ?>
-                                    <a href="../uploads/resumes/<?= $row['resume_path'] ?>" target="_blank"
-                                        class="btn btn-sm btn-outline-info">📄 PDF</a>
-                                <?php else: ?>
-                                    <span class="text-muted small">No File</span>
-                                <?php endif; ?>
                             </td>
 
                             <td><span class="badge <?= $statusClass ?> status-badge"><?= ucfirst($row['status']) ?></span>

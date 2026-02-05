@@ -14,36 +14,49 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'employer') {
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
+    /* ===== Mobile responsiveness ===== */
+@media (max-width: 576px) {
+
     body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #f4f6f8;
+        padding: 0 8px;
     }
 
+    /* Form card adjustments */
     .form-card {
-      border: none;
-      border-radius: 15px;
-      padding: 40px;
-      background: white;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        padding: 20px;  /* reduce padding on small screens */
+        border-radius: 12px;
+        margin-bottom: 15px;
     }
 
+    /* Labels */
     .form-label {
-      font-weight: 500;
-      color: #444;
+        font-size: 0.9rem;
     }
 
+    /* Inputs and selects */
     .form-control,
     .form-select {
-      border-radius: 8px;
-      padding: 12px;
-      border: 1px solid #ddd;
+        font-size: 0.9rem;
+        padding: 10px;
     }
 
+    /* Focus effect remains but scaled down */
     .form-control:focus {
-      border-color: #1e3c72;
-      box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        border-color: #1e3c72;
+        box-shadow: 0 0 0 2px rgba(30, 60, 114, 0.1);
     }
+
+    /* Buttons inside forms (if any) */
+    .btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 0.9rem;
+        border-radius: 50px;
+    }
+}
+
   </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 </head>
 
 <body>

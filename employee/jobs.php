@@ -58,50 +58,58 @@ while ($row = $app_res->fetch_assoc()) {
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
+    /* ===== Mobile responsiveness ===== */
+@media (max-width: 576px) {
+
     body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #f4f6f8;
+        padding: 0 8px;
     }
 
+    /* Search card padding */
     .search-card {
-      border: none;
-      border-radius: 15px;
-      padding: 20px;
-      background: white;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        padding: 15px;
+        border-radius: 12px;
     }
 
+    /* Job card full width */
     .job-card {
-      border: none;
-      border-radius: 12px;
-      transition: all 0.3s;
-      background: white;
-      margin-bottom: 20px;
-      overflow: hidden;
-      border-left: 5px solid #007bff;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 15px;
+        border-left-width: 4px;
+        border-radius: 10px;
+        overflow: hidden;
     }
 
-    .job-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-    }
-
+    /* Job title smaller */
     .job-title {
-      font-weight: 700;
-      color: #333;
+        font-size: 1rem;
+        line-height: 1.3;
     }
 
+    /* Job meta info stack */
     .job-meta {
-      font-size: 0.9rem;
-      color: #666;
-      margin-top: 10px;
+        font-size: 0.85rem;
+        margin-top: 8px;
     }
 
+    /* Icons spacing */
     .meta-icon {
-      margin-right: 5px;
+        margin-right: 4px;
     }
+
+    /* Hover effect smoother on mobile */
+    .job-card:hover {
+        transform: none; /* Remove translateY on touch devices */
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Ensure cards take full width */
+    .job-card, .search-card {
+        width: 100%;
+    }
+}
+
   </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 </head>
 
 <body>

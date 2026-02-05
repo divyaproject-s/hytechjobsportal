@@ -69,7 +69,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'employer') {
   <!-- Header -->
   <div class="dashboard-header text-center">
     <div class="container">
-      <h2 class="fw-bold">Hy-Tech Link Job Portal🏢 Employer Dashboard</h2>
+      <h2 class="fw-bold">Hi-TechLink Job Portal🏢 Employer Dashboard</h2>
       <p class="opacity-75">Manage your company profile, post jobs, and find the best talent.</p>
       <div class="mt-3">
         <a href="../logout.php" class="btn btn-logout text-decoration-none">Logout</a>

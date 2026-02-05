@@ -19,52 +19,122 @@ $data = $q->fetch_assoc();
 <head>
     <meta charset="UTF-8">
     <title>My Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
+        /* Desktops & Standard View */
         body {
+            background-color: #f5f7fa;
             font-family: 'Poppins', sans-serif;
-            background-color: #f8f9fa;
         }
 
         .profile-card {
-            border-radius: 15px;
             border: none;
+            border-radius: 12px;
+            background: #fff;
             overflow: hidden;
         }
 
         .profile-sidebar {
-            background: #fff;
-            text-align: center;
             padding: 30px;
+            text-align: center;
         }
 
         .profile-img {
-            width: 140px;
-            height: 140px;
-            object-fit: cover;
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
-            border: 4px solid #f1f1f1;
+            object-fit: cover;
             margin-bottom: 20px;
         }
 
         .section-title {
-            font-size: 1.1rem;
             font-weight: 600;
-            color: #007bff;
-            margin-bottom: 15px;
+            color: #2c3e50;
             border-bottom: 2px solid #eef2f5;
-            padding-bottom: 8px;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
         }
 
         .info-row {
-            margin-bottom: 12px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: #555;
         }
 
         .label {
             font-weight: 600;
-            color: #555;
+            color: #333;
+            margin-right: 5px;
         }
+
+        /* ===== Mobile Optimization ===== */
+@media (max-width: 576px) {
+
+    body {
+        padding: 0 5px;
+    }
+
+    .container {
+        margin-top: 20px !important;
+        margin-bottom: 20px !important;
+    }
+
+    /* Header */
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start !important;
+    }
+
+    .d-flex.justify-content-between h3 {
+        font-size: 1.3rem;
+    }
+
+    /* Profile Card */
+    .profile-card {
+        border-radius: 12px;
+    }
+
+    .profile-sidebar {
+        padding: 20px 15px;
+    }
+
+    .profile-img {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 12px;
+    }
+
+    /* Buttons */
+    .profile-sidebar .btn {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+
+    /* Section titles */
+    .section-title {
+        font-size: 1rem;
+    }
+
+    /* Info rows stack */
+    .info-row {
+        font-size: 0.9rem;
+    }
+
+    .info-row .col-sm-4,
+    .info-row .col-sm-6 {
+        margin-bottom: 6px;
+    }
+
+    /* Resume button */
+    .btn-sm {
+        font-size: 0.8rem;
+    }
+}
+
     </style>
 </head>
 
@@ -72,10 +142,23 @@ $data = $q->fetch_assoc();
 
     <div class="container mt-5 mb-5">
 
+        <div class="text-center mb-4">
+            <h1 class="fw-bold" style="background: linear-gradient(45deg, #ff00cc, #3333ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.5rem;">
+                Hi-TechLink Job Portal
+            </h1>
+        </div>
+
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h3 class="fw-bold">My Profile</h3>
             <a href="dashboard.php" class="btn btn-outline-secondary rounded-pill px-4">← Back to Dashboard</a>
         </div>
+
+        <?php if (isset($_GET['msg']) && $_GET['msg'] == 'updated'): ?>
+        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0" role="alert" style="border-radius: 12px;">
+            <i class="fa fa-check-circle me-2"></i> <strong>Success!</strong> Your profile has been updated successfully.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        <?php endif; ?>
 
         <div class="row">
             <!-- Left Sidebar -->
@@ -88,7 +171,15 @@ $data = $q->fetch_assoc();
                         <img src="<?= $img ?>" class="profile-img shadow-sm" alt="Profile">
                         <h4 class="fw-bold"><?= htmlspecialchars($data['name']) ?></h4>
                         <p class="text-muted mb-1"><?= htmlspecialchars($data['email']) ?></p>
-                        <p class="badge bg-primary"><?= htmlspecialchars($data['qualification'] ?? 'N/A') ?></p>
+                        <?php 
+                        $sidebarQual = 'N/A';
+                        $sidebarQuals = json_decode($data['qualification'], true);
+                        if ($sidebarQuals && is_array($sidebarQuals)) {
+                            // Support both new 'course' and legacy 'type'
+                            $sidebarQual = $sidebarQuals[0]['course'] ?? ($sidebarQuals[0]['type'] ?? 'N/A');
+                        }
+                        ?>
+                        <p class="badge bg-primary text-wrap" style="max-width: 100%;"><?= htmlspecialchars($sidebarQual) ?></p>
 
                         <div class="mt-4">
                             <a href="edit_profile.php" class="btn btn-primary w-100 rounded-pill">✏️ Edit Profile</a>
@@ -111,12 +202,54 @@ $data = $q->fetch_assoc();
                     </div>
 
                     <h5 class="section-title mt-4">🎓 Professional Info</h5>
-                    <div class="info-row"><span class="label">🎓 College:</span> <?= $data['college'] ?? '-' ?></div>
-                    <div class="info-row"><span class="label">📆 Passing Year:</span>
-                        <?= $data['year_of_passing'] ?? '-' ?></div>
-                    <div class="info-row"><span class="label">💼 Experience:</span> <?= $data['experience'] ?? '-' ?>
+                    
+                    <!-- Qualifications List -->
+                    <div class="mb-3">
+                        <span class="label">🎓 Qualifications:</span>
+                        <div class="mt-2 ps-3 border-start">
+                            <?php 
+                            $quals = json_decode($data['qualification'], true);
+                            if ($quals && is_array($quals)):
+                                foreach ($quals as $q): 
+                                    $course_display = $q['course'] ?? ($q['type'] ?? 'N/A');
+                                ?>
+                                    <div class="mb-2">
+                                        <strong><?= htmlspecialchars($course_display) ?></strong> - <?= htmlspecialchars($q['college']) ?> 
+                                        <small class="text-muted">(<?= $q['start_year'] ?> - <?= $q['end_year'] ?>)</small>
+                                    </div>
+                                <?php endforeach;
+                            else: ?>
+                                <span class="text-muted">No qualifications added.</span>
+                            <?php endif; ?>
+                        </div>
                     </div>
-                    <div class="info-row"><span class="label">💡 Skills:</span> <?= $data['skills'] ?? '-' ?></div>
+
+                    <!-- Experience List -->
+                    <div class="mb-3 mt-4">
+                        <span class="label">💼 Work Experience:</span>
+                        <div class="mt-2 ps-3 border-start">
+                            <?php 
+                            if ($data['experience'] === 'Fresher'): ?>
+                                <span class="badge bg-success">Fresher</span>
+                            <?php else: 
+                                $exps = json_decode($data['experience'], true);
+                                if ($exps && is_array($exps)):
+                                    foreach ($exps as $e): ?>
+                                        <div class="mb-2">
+                                            <strong><?= htmlspecialchars($e['designation'] ?? 'Staff') ?></strong> at <?= htmlspecialchars($e['company']) ?>
+                                            <small class="text-muted d-block"><?= htmlspecialchars($e['years']) ?> Years (<?= $e['start_year'] ?> - <?= $e['end_year'] ?>)</small>
+                                        </div>
+                                    <?php endforeach;
+                                else: ?>
+                                    <span class="text-muted">No experience history added.</span>
+                                <?php endif;
+                            endif; ?>
+                        </div>
+                    </div>
+
+                    <div class="row info-row mt-4">
+                        <div class="col-sm-12"><span class="label">💡 Skills:</span> <?= $data['skills'] ?? '-' ?></div>
+                    </div>
 
                     <h5 class="section-title mt-4">📍 Location</h5>
                     <div class="row info-row">
@@ -125,13 +258,6 @@ $data = $q->fetch_assoc();
                         <div class="col-sm-4"><span class="label">Country:</span> <?= $data['country'] ?? '-' ?></div>
                     </div>
 
-                    <h5 class="section-title mt-4">📄 Resume</h5>
-                    <?php if (!empty($data['resume_path'])): ?>
-                        <a href="../uploads/resumes/<?= $data['resume_path'] ?>" target="_blank"
-                            class="btn btn-outline-primary btn-sm rounded-pill">📄 View Resume</a>
-                    <?php else: ?>
-                        <span class="text-muted small">No resume uploaded.</span>
-                    <?php endif; ?>
 
                 </div>
             </div>

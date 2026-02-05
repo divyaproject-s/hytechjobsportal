@@ -24,60 +24,55 @@ $data = $q->fetch_assoc();
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #f4f6f8;
-    }
+    /* ===== Mobile Responsiveness ===== */
+@media (max-width: 576px) {
 
-    .profile-sidebar {
-      background: #fff;
-      text-align: center;
-      padding: 40px 20px;
-      border-radius: 15px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    }
+  body {
+    padding: 0 8px;
+  }
 
-    .company-logo {
-      width: 150px;
-      height: 150px;
-      object-fit: contain;
-      margin-bottom: 20px;
-      border-radius: 10px;
-      border: 1px solid #eee;
-      padding: 10px;
-      background: white;
-    }
+  /* Profile sidebar adjustments */
+  .profile-sidebar {
+    padding: 20px 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+  }
 
-    .section-card {
-      background: white;
-      border-radius: 15px;
-      padding: 30px;
-      border: none;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-      margin-bottom: 25px;
-    }
+  /* Company logo smaller */
+  .company-logo {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 15px;
+    padding: 5px;
+  }
 
-    .section-title {
-      border-bottom: 2px solid #1e3c72;
-      padding-bottom: 10px;
-      margin-bottom: 20px;
-      color: #1e3c72;
-      font-weight: 600;
-    }
+  /* Section card adjustments */
+  .section-card {
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
 
-    .info-label {
-      font-weight: 600;
-      color: #555;
-      display: block;
-      margin-bottom: 5px;
-    }
+  /* Section title smaller */
+  .section-title {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    padding-bottom: 6px;
+  }
 
-    .info-value {
-      color: #333;
-      margin-bottom: 15px;
-      display: block;
-    }
+  /* Info labels & values smaller */
+  .info-label {
+    font-size: 0.9rem;
+  }
+
+  .info-value {
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+}
+
   </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 </head>
 
 <body>
